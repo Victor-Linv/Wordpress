@@ -57,6 +57,10 @@ Se encarga de instalar y preparar todo lo necesario para ejecutar WordPress:
 - MySQL o MariaDB.
 - Las extensiones de PHP que WordPress requiere.
 
+- Instalación de la pila LAMP.
+![Instalación de la pila LAMP](img/Screenshot_2.1.png)
+
+
 - setup_letsencrypt_https.sh
 
 ![Contenido dentro de setup_letsencrypt_https.sh](img/Screenshot_3.png)
@@ -67,10 +71,19 @@ Pide un certificado SSL/TLS para el dominio indicado en .env, activa los módulo
 
 Además, verifica que la renovación automática del certificado funcione.
 
+- Ejecución del script de setup_letsencrypt_https.sh
+![Instalación de setup_letsencrypt_https.sh](img/Screenshot_3.1.png)
+
+
 - deploy_wordpress.sh
 
 ![Contenido dentro de deploy_wordpress.sh](img/Screenshot_4.png)
 ![Contenido dentro de deploy_wordpress.sh](img/Screenshot_5.png)
+
+- Ejecución del script deploy_wordpress.sh
+
+![Ejecución de deploy_wordpress.sh](img/Screenshot_4.1.png)
+
 
 Instala WordPress directamente en la carpeta raíz de Apache:
 
