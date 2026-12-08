@@ -70,6 +70,7 @@ Además, verifica que la renovación automática del certificado funcione.
 - deploy_wordpress.sh
 
 ![Contenido dentro de deploy_wordpress.sh](img/Screenshot_4.png)
+![Contenido dentro de deploy_wordpress.sh](img/Screenshot_5.png)
 
 Instala WordPress directamente en la carpeta raíz de Apache:
 
@@ -122,17 +123,22 @@ bash
 
 Apache tiene que admitir archivos .htaccess, algo que se consigue con esta directiva:
 
+```
 apache
 <Directory /var/www/html>
     AllowOverride All
     Require all granted
 </Directory>
+```
 
 Asimismo, el módulo Rewrite debe estar activo:
 
+```
 bash
 sudo a2enmod rewrite
 sudo systemctl restart apache2
+```
+
 ## 7. Ajustes en AWS
 
 El grupo de seguridad de la instancia EC2 debe admitir el siguiente tráfico de entrada:
