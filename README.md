@@ -28,7 +28,7 @@ Los puertos 22, 80 y 443 abiertos en el grupo de seguridad de AWS.
 
 Los scripts leen sus parámetros de un archivo .env.
 
-![Contenido dentro del .env](Imagenes/Screenshot_1.png)
+![Contenido dentro del .env](img/Screenshot_1.png)
 
 Significado de cada variable:
 
@@ -48,7 +48,7 @@ chmod 600 .env
 ## 4. Descripción de los scripts
 - install_lamp.sh
 
-![Contenido dentro del install_lamp.sh](Imagenes/Screenshot_2.png)
+![Contenido dentro del install_lamp.sh](img/Screenshot_2.png)
 
 Se encarga de instalar y preparar todo lo necesario para ejecutar WordPress:
 
@@ -59,7 +59,7 @@ Se encarga de instalar y preparar todo lo necesario para ejecutar WordPress:
 
 - setup_letsencrypt_https.sh
 
-![Contenido dentro de setup_letsencrypt_https.sh](Imagenes/Screenshot_3.png)
+![Contenido dentro de setup_letsencrypt_https.sh](img/Screenshot_3.png)
 
 Instala Certbot junto con su plugin para Apache.
 
@@ -69,7 +69,7 @@ Además, verifica que la renovación automática del certificado funcione.
 
 - deploy_wordpress.sh
 
-![Contenido dentro de deploy_wordpress.sh](Imagenes/Screenshot_3.png)
+![Contenido dentro de deploy_wordpress.sh](img/Screenshot_4.png)
 
 Instala WordPress directamente en la carpeta raíz de Apache:
 
