@@ -167,22 +167,34 @@ El dominio que se use tiene que resolver a la IP pública de la instancia EC2.
 
 Para ver si Apache está funcionando:
 
+```
 bash
 sudo systemctl status apache2
+```
 
 Para consultar los certificados instalados:
 
+```
 bash
 sudo certbot certificates
+```
 
 Para simular la renovación del certificado:
 
+```
 bash
 sudo certbot renew --dry-run
+```
 
 Para confirmar que WordPress funciona, basta con abrir en el navegador:
 
+```
 text
 https://midominio.com
+```
+
+- Comprobación:
+
+![Comprobación](img/Screenshot_6.png)
 
 Si WordPress se instala en un subdirectorio propio, sus archivos quedan en /var/www/html/wordpress, aunque se puede acceder a él desde el dominio raíz siempre que WP_HOME esté configurado en ese sentido.
