@@ -10,7 +10,7 @@ Un nombre de dominio que apunte a la IP pública de la instancia.
 Los puertos 22, 80 y 443 abiertos en el grupo de seguridad de AWS.
 
 ## 2. Organización de archivos
-text
+```text
 .
 ├── README.md
 ├── conf/
@@ -22,47 +22,44 @@ text
     ├── install_lamp.sh
     ├── setup_letsencrypt_https.sh
     ├── deploy_wordpress.sh
-3. Variables de entorno
+```
+
+## 3. Variables de entorno
 
 Los scripts leen sus parámetros de un archivo .env.
 
-Ejemplo de contenido:
-
-bash
-WORDPRESS_DB_NAME=wordpress
-WORDPRESS_DB_USER=wordpress_user
-WORDPRESS_DB_PASSWORD=wp_wordpress
-WORDPRESS_DB_HOST=localhost
-
-IP_CLIENTE_MYSQL=localhost
-
-CERTIFICATE_DOMAIN=midominio.com
-CERTIFICATE_EMAIL=correo@example.com
+![Contenido dentro del .env](Imagenes/Screenshot_1.png)
 
 Significado de cada variable:
 
-WORDPRESS_DB_NAME: nombre que tendrá la base de datos de WordPress.
-WORDPRESS_DB_USER: usuario con acceso a esa base de datos.
-WORDPRESS_DB_PASSWORD: contraseña de dicho usuario.
-WORDPRESS_DB_HOST: dirección del servidor donde está la base de datos.
-IP_CLIENTE_MYSQL: dirección desde la que el usuario de MySQL puede conectarse.
-CERTIFICATE_DOMAIN: dominio para el que se pide el certificado.
-CERTIFICATE_EMAIL: correo vinculado al certificado.
+- WORDPRESS_DB_NAME: nombre que tendrá la base de datos de WordPress.
+- WORDPRESS_DB_USER: usuario con acceso a esa base de datos.
+- WORDPRESS_DB_PASSWORD: contraseña de dicho usuario.
+- WORDPRESS_DB_HOST: dirección del servidor donde está la base de datos.
+- IP_CLIENTE_MYSQL: dirección desde la que el usuario de MySQL puede conectarse.
+- CERTIFICATE_DOMAIN: dominio para el que se pide el certificado.
+- CERTIFICATE_EMAIL: correo vinculado al certificado.
 
 Conviene limitar los permisos del archivo .env:
 
 bash
 chmod 600 .env
-4. Descripción de los scripts
--install_lamp.sh
+
+## 4. Descripción de los scripts
+- install_lamp.sh
+
+![Contenido dentro del install_lamp.sh](Imagenes/Screenshot_2.png)
 
 Se encarga de instalar y preparar todo lo necesario para ejecutar WordPress:
 
-Apache.
-PHP.
-MySQL o MariaDB.
-Las extensiones de PHP que WordPress requiere.
--setup_letsencrypt_https.sh
+- Apache.
+- PHP.
+- MySQL o MariaDB.
+- Las extensiones de PHP que WordPress requiere.
+
+- setup_letsencrypt_https.sh
+
+![Contenido dentro de setup_letsencrypt_https.sh](Imagenes/Screenshot_3.png)
 
 Instala Certbot junto con su plugin para Apache.
 
@@ -70,7 +67,9 @@ Pide un certificado SSL/TLS para el dominio indicado en .env, activa los módulo
 
 Además, verifica que la renovación automática del certificado funcione.
 
--deploy_wordpress.sh
+- deploy_wordpress.sh
+
+![Contenido dentro de deploy_wordpress.sh](Imagenes/Screenshot_3.png)
 
 Instala WordPress directamente en la carpeta raíz de Apache:
 
@@ -79,37 +78,47 @@ text
 
 Los pasos que realiza son:
 
-Descargar WordPress desde el sitio oficial.
-Descomprimir el paquete.
-Copiar los archivos a la carpeta raíz de Apache.
-Crear la base de datos y el usuario de WordPress.
-Generar y ajustar el archivo wp-config.php.
-Activar los enlaces permanentes a través de .htaccess.
-Aplicar los permisos adecuados.
-Reiniciar Apache.
-5. Cómo ejecutar los scripts
+- Descargar WordPress desde el sitio oficial.
+- Descomprimir el paquete.
+- Copiar los archivos a la carpeta raíz de Apache.
+- Crear la base de datos y el usuario de WordPress.
+- Generar y ajustar el archivo wp-config.php.
+- Activar los enlaces permanentes a través de .htaccess.
+- Aplicar los permisos adecuados.
+- Reiniciar Apache.
+
+## 5. Cómo ejecutar los scripts
 
 Lo primero es entrar en la carpeta de scripts:
 
+```
 bash
-cd scripts
+cd ./scripts
+```
 
 Después se dan permisos de ejecución:
 
+```
 bash
 chmod +x setup_letsencrypt_https.sh
 chmod +x deploy_wordpress.sh
+```
 
 Se activa HTTPS:
 
+```
 bash
 ./setup_letsencrypt_https.sh
+```
 
 Y se instala WordPress:
 
+```
 bash
 ./deploy_wordpress.sh
-6. Ajustes de Apache
+```
+
+## 6.Ajustes de Apache
 
 Apache tiene que admitir archivos .htaccess, algo que se consigue con esta directiva:
 
@@ -124,7 +133,7 @@ Asimismo, el módulo Rewrite debe estar activo:
 bash
 sudo a2enmod rewrite
 sudo systemctl restart apache2
-7. Ajustes en AWS
+## 7. Ajustes en AWS
 
 El grupo de seguridad de la instancia EC2 debe admitir el siguiente tráfico de entrada:
 
@@ -135,7 +144,7 @@ Puerto	Protocolo	Finalidad
 
 El dominio que se use tiene que resolver a la IP pública de la instancia EC2.
 
-8. Verificación del despliegue
+## 8. Verificación del despliegue
 
 Para ver si Apache está funcionando:
 
